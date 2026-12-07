@@ -15,6 +15,7 @@ default Python image with zero install step.
 import os
 import re
 import html
+import hashlib
 import json
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -186,7 +187,7 @@ def base_head(title, description, canonical_path, extra_schema="", og_image="", 
 {robots}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@800&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{STYLE_HREF}">
 {extra_schema}"""
 
 
@@ -195,6 +196,8 @@ def nav():
   <div class="banner"><a href="/contact">Complimentary Cyber Awareness &amp; AI Workshops Now Available &mdash; Reach Out Today</a></div>
   <nav class="nav">
     <a class="brand" href="/"><img src="/images/logo.png" alt="Cyber Crime Junkies logo" class="logo-img"> Cyber Crime Junkies</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
     <a href="/speaking">Organizations</a>
     <a href="/episodes">Listen</a>
     <a href="/book-series">Read</a>
@@ -202,6 +205,7 @@ def nav():
     <a href="/chaos-brief-newsletter">Chaos Brief</a>
     <a href="/about">About</a>
     <a class="nav-cta" href="/contact">Contact</a>
+    </div>
   </nav>
   <script>
   (function () {
@@ -212,6 +216,14 @@ def nav():
       var h = a.getAttribute("href");
       if (h !== "/" && (p === h || p.indexOf(h + "/") === 0)) { a.classList.add("active"); }
     });
+    var nav = document.querySelector(".nav"), btn = document.querySelector(".nav-toggle");
+    if (nav && btn) {
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+    }
   })();
   </script>
 </header>"""
@@ -1020,6 +1032,9 @@ Sitemap: {SITE_URL}/sitemap.xml
 STYLE_CSS = """
 :root { --navy:#12233d; --blue:#3f6fa3; --red:#E3262E; --red-dark:#B71C23; --red-bright:#FF4A4A; --bg:#0d1420; --text:#e8edf3; --muted:#9fb0c3; }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+img, iframe, video { max-width:100%; }
+img { height:auto; }
 body { margin:0; overflow-x:hidden; font-family: 'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
 a { color:#7eb2d0; text-decoration:none; }
 a:hover { text-decoration:underline; }
@@ -1100,9 +1115,10 @@ h1, h2 { font-family:'Anton', Impact, 'Haettenschweiler', 'Arial Narrow Bold', s
 .proof-band { position:relative; margin:8px 0 28px; left:50%; margin-left:-50vw; width:100vw; box-sizing:border-box; background:var(--red); padding:16px 24px; text-align:center; box-shadow:inset 0 -3px 0 rgba(0,0,0,.28); }
 .proof-band span { font-family:'Anton', Impact, 'Arial Narrow Bold', Arial, sans-serif; font-weight:700; font-size:clamp(13px,1.4vw,19px); letter-spacing:1.2px; text-transform:uppercase; color:#FFFFFF; line-height:1.7; white-space:nowrap; }
 .proof-band .dot { color:#1A2235; padding:0 12px; opacity:.8; }
+.proof-band .full { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; }
 .proof-band .sm { display:none; }
 .speaking-banner-overlay .buy-now-btn { align-self:flex-start; }
-@media (max-width:700px) { .home-studio-grid { grid-template-columns:1fr; } .home-studio-grid img { height:220px; } .proof-band { padding:13px 14px; } .proof-band .full { display:none; } .proof-band .sm { display:block; } .proof-band .dot { padding:0 7px; } .speaking-banner img { height:440px; } .speaking-banner-overlay { width:100%; padding:22px; background:linear-gradient(180deg, rgba(18,35,61,0.95) 60%, rgba(18,35,61,0.7) 100%); } .speaking-banner-overlay h2 { font-size:1.15rem; margin-bottom:18px; } }
+@media (max-width:700px) { .home-studio-grid { grid-template-columns:1fr; } .home-studio-grid img { height:220px; } .proof-band { padding:13px 14px; } .proof-band .full { display:none; } .proof-band .sm { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; } .proof-band .dot { padding:0 7px; } .speaking-banner img { height:440px; } .speaking-banner-overlay { width:100%; padding:22px; background:linear-gradient(180deg, rgba(18,35,61,0.95) 60%, rgba(18,35,61,0.7) 100%); } .speaking-banner-overlay h2 { font-size:1.15rem; margin-bottom:18px; } }
 .episode-card h3 { color:#ffffff; }
 .episode-card p { color:#7eb2d0; }
 .speaking-lead-img { width:100%; max-width:380px; border-radius:10px; }
@@ -1153,7 +1169,35 @@ h1, h2 { font-family:'Anton', Impact, 'Haettenschweiler', 'Arial Narrow Bold', s
 .about-lead { font-size:1.35rem; color:#fff; font-weight:bold; }
 .about-close { font-family:'Anton', Impact, sans-serif; font-size:1.8rem; text-transform:uppercase; color:var(--red-bright); margin-top:32px; }
 .static-page .lane-btns { display:flex; gap:10px; flex-wrap:wrap; }
-@media (max-width:800px) { .lanes { grid-template-columns:1fr; } .nav { gap:14px; } }"""
+.nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.nav-toggle { display:none; }
+@media (max-width:800px) {
+  .lanes { grid-template-columns:1fr; }
+  .banner { font-size:13px; padding:8px 12px; }
+  .nav { padding:12px 16px; gap:0; }
+  .nav .brand { font-size:18px; }
+  .nav-toggle { display:flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; padding:0; margin-left:12px; background:transparent; border:1px solid rgba(255,255,255,0.3); border-radius:8px; cursor:pointer; }
+  .nav-toggle span { display:block; width:22px; height:2px; margin:0 auto; background:#fff; border-radius:2px; }
+  .nav-links { display:none; width:100%; flex-direction:column; align-items:stretch; gap:0; padding-top:10px; }
+  .nav.open .nav-links { display:flex; }
+  .nav-links a { padding:13px 4px; font-size:1.05rem; border-top:1px solid rgba(255,255,255,0.08); }
+  .nav-links a.active { border-bottom:none; padding-bottom:13px; }
+  .nav-links a.nav-cta { margin-top:10px; text-align:center; border-top:none; }
+}
+@media (max-width:700px) {
+  main { padding:32px 16px; }
+  .episode-list li { flex-direction:column; gap:2px; }
+  .lane-top-btn { font-size:1.25rem; padding:16px 12px; }
+  .ep-strip { padding:16px; }
+  .ep-strip img { width:100%; height:auto; max-width:360px; aspect-ratio:1 / 1; }
+  .about-hero-img { width:100%; height:auto; max-width:360px; aspect-ratio:1 / 1; }
+  .hack-or-hype-feature img { width:100%; }
+  .episodes-hero { padding:16px; }
+  .footer-columns { gap:24px; }
+  .site-footer { padding:32px 16px; }
+  .speaking-banner-overlay .buy-now-btn { align-self:stretch; text-align:center; }
+}"""
+STYLE_HREF = "/style." + hashlib.sha1(STYLE_CSS.encode("utf-8")).hexdigest()[:10] + ".css"
 
 
 def copy_images():
@@ -1278,6 +1322,9 @@ def main():
 
     with open(f"{OUT_DIR}/robots.txt", "w", encoding="utf-8") as f:
         f.write(ROBOTS)
+
+    with open(f"{OUT_DIR}{STYLE_HREF}", "w", encoding="utf-8") as f:
+        f.write(STYLE_CSS)
 
     with open(f"{OUT_DIR}/style.css", "w", encoding="utf-8") as f:
         f.write(STYLE_CSS)
