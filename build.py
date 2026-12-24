@@ -247,6 +247,7 @@ def footer():
         <h4>Resources</h4>
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/guest-policy">Podcast Guest Policy</a>
+        <a href="/files/david-dean-mauro-media-kit.pdf" download>Media Kit (PDF)</a>
         <a href="/resources">Resources (Download Guides)</a>
       </div>
       <div class="footer-col">
@@ -822,12 +823,13 @@ BOOK_SERIES_CONTENT = """
     <a class="buy-now-btn" href="https://a.co/d/027LCoh6">Buy Now</a>
   </div>
 </div>
-<p><a class="buy-now-btn" href="/files/moving-target-media-flyer.pdf" download>Download Media Flyer (PDF)</a></p>
+<p><a class="buy-now-btn" href="/files/david-dean-mauro-media-kit.pdf" download>Download Media Kit (PDF)</a></p>
 """
 
 CONTACT_CONTENT = """
 <p>Reach out about workshops, speaking, podcast guesting, or press.</p>
 <p>Email: <a href="mailto:cybercrimejunkies@gmail.com">cybercrimejunkies@gmail.com</a></p>
+<p>Press and event planners: <a href="/files/david-dean-mauro-media-kit.pdf" download>download the media kit (PDF)</a></p>
 """
 SPEAKING_CONTENT = """
 <img loading="lazy" src="/images/speaking-hero.jpg" alt="David Dean Mauro speaking on stage" class="book-hero-img">
@@ -836,6 +838,7 @@ SPEAKING_CONTENT = """
   <div>
     <p>Before Cyber Crime Junkies, David Dean Mauro spent decades as a trial lawyer. He hosts the podcast, sits on FBI InfraGard, serves as VP of Strategic Growth at NetGain Technologies, and wrote the Moving Target trilogy. He has delivered live cyber and AI awareness trainings to organizations across North America and sat across from federal agents, ransomware negotiators, and people who just found out.</p>
     <p>His talks bring courtroom instinct into the boardroom. No jargon. No fear-mongering. Just the real mechanics of how criminals pick their targets, and how to stop being one.</p>
+    <p><a class="buy-now-btn" href="/files/david-dean-mauro-media-kit.pdf" download>Download Media Kit (PDF)</a></p>
   </div>
 </div>
 <h2>Speaking Topics</h2>
@@ -875,7 +878,7 @@ SPEAKING_CONTENT = """
 <div class="about-shelf-row">
   <img loading="lazy" src="/images/speaking-bctc-5.jpg" alt="David Dean Mauro addressing attendees at a live cyber and AI training">
 </div><img loading="lazy" src="/images/speaking-portrait.jpg" alt="David Dean Mauro, author and host" class="about-hero-img">
-<p><a class="buy-now-btn" href="mailto:DMauro@NetGainIT.com">Book David Dean to Speak</a></p>
+<p class="lane-btns"><a class="buy-now-btn" href="mailto:DMauro@NetGainIT.com">Book David Dean to Speak</a> <a class="buy-now-btn lane-btn-alt" href="/files/david-dean-mauro-media-kit.pdf" download>Download Media Kit (PDF)</a></p>
 """
 NEWSLETTER_CONTENT = """
 <img loading="lazy" src="/images/chaos-brief-night.jpg" alt="A car idling on a rain-soaked city street at night" class="book-hero-img">
